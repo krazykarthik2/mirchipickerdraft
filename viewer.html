@@ -76,7 +76,7 @@
       <div id="joints"></div>
     </div>
   </aside>
-  <main><div id="viewport"></div></main>
+  <main><div id="viewport"></div><div id="hoverTip" style="position:fixed;pointer-events:none;background:rgba(15,20,25,0.92);border:1px solid #38bdf8;color:#e6edf3;padding:4px 8px;border-radius:5px;font:11px ui-monospace,monospace;display:none;z-index:20;"></div></main>
 
   <script type="module">
     import * as THREE from 'three';
@@ -753,6 +753,33 @@
         controls.update();
       }
     }
+
+    // Live hover tooltip showing exact URDF link / rod name under cursor
+    const hoverTip = document.getElementById('hoverTip');
+    const hoverRay = new THREE.Raycaster();
+    const hoverMouse = new THREE.Vector2();
+    paraRodA.userData.label = 'paraRodA (+Y, z=-0.038 m)';
+    paraRodB.userData.label = 'paraRodB (-Y, z=-0.052 m)';
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      hoverMouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      hoverMouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      hoverRay.setFromCamera(hoverMouse, camera);
+      const objs = [...linkMap.values(), paraRodA, paraRodB];
+      const hits = hoverRay.intersectObjects(objs, true);
+      if (!hits.length) { hoverTip.style.display = 'none'; return; }
+      let obj = hits[0].object;
+      let label = obj.userData?.label || '';
+      while (!label && obj) {
+        for (const [n, g] of linkMap.entries()) { if (g === obj) { label = n; break; } }
+        obj = obj.parent;
+      }
+      if (!label) { hoverTip.style.display = 'none'; return; }
+      hoverTip.textContent = label;
+      hoverTip.style.left = `${e.clientX + 12}px`;
+      hoverTip.style.top = `${e.clientY + 12}px`;
+      hoverTip.style.display = 'block';
+    });
 
     // Click any part in BOM 4x4 Grid mode -> focus camera straight onto it & explode its sub-parts!
     const raycaster = new THREE.Raycaster();
