@@ -475,7 +475,8 @@
       controls.update();
     });
 
-    // Dense 3D reachable workspace point cloud computed DYNAMICALLY from loaded URDF joint limits!
+    // Dense 3D reachable workspace point cloud computed DYNAMICALLY from live URDF joint limits
+    // referenced to the EXACT midpoint of ee_funnel tilted UP at q4 = -0.52 rad (~30° upward)!
     let wsCloud = null;
     function buildDynamicWorkspace() {
       if (wsCloud) { scene.remove(wsCloud); wsCloud.geometry.dispose(); }
@@ -485,12 +486,15 @@
       const x0 = j1J.basePos.x;
       const l1 = j2J.basePos.x;
       const l2 = jointMap.get('j3_wrist_yaw')?.basePos.x || 0.30;
-      const eeOff = 0.044 + 0.036 + 0.028 + 0.145; // Exact wrist -> conical funnel lip
+      const q4 = -0.52; // Exact upward picking tilt (~30 deg UP)
+      const mouthX = 0.145 + 0.028; // ee_funnel origin + midpoint of flared cone
+      const wxOff = 0.044 + mouthX * Math.cos(q4);
+      const wzOff = 0.032 - mouthX * Math.sin(q4) + 0.011 - 0.030;
       const wsPts = [];
-      for (let z = zBase + zJ.lower; z <= zBase + zJ.upper; z += 0.075)
-        for (let q1 = j1J.lower; q1 <= j1J.upper; q1 += 0.18)
-          for (let q2 = j2J.lower; q2 <= j2J.upper; q2 += 0.22) {
-            const x = x0 + l1 * Math.cos(q1) + l2 * Math.cos(q1 + q2) + eeOff;
+      for (let z = zBase + zJ.lower + wzOff; z <= zBase + zJ.upper + wzOff; z += 0.075)
+        for (let q1 = j1J.lower; q1 <= j1J.upper; q1 += 0.16)
+          for (let q2 = j2J.lower; q2 <= j2J.upper; q2 += 0.16) {
+            const x = x0 + l1 * Math.cos(q1) + l2 * Math.cos(q1 + q2) + wxOff;
             const y = l1 * Math.sin(q1) + l2 * Math.sin(q1 + q2);
             wsPts.push(x, y, z);
           }
