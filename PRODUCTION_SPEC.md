@@ -38,7 +38,7 @@ Every dimension below uses **generic, standard, off-the-shelf Indian-market size
 | **J2 Elbow Bearings** | `608-2RS` (`8×22×7 mm`, skateboard std!) | `2` | Cheap, everywhere, zero play |
 | **J1 / J2 Spur Gears** | **Mod-1** steel/brass `16T` (×4) + `48T` (×2) | `1 set` | Exact `32 mm` (`16T–16T`) & `64 mm` (`16T–48T`) C-C |
 | **J3 Yaw Gears** | **Mod-1** `12T` brass pinion + `24T` steel gear | `1 set` | Exact `30 mm` C-C underneath `L2` |
-| **Dual Parallelogram Rods** | `M6` stainless threaded rod (`350 mm`) + `M6` heim joints | `2` + `4` | Cut to length from std `1 m` hardware-store rod! |
+| **Dual Parallelogram Rods** | `M6` stainless threaded rod (`350 mm`) + `M6` heim joints | `2` + `4` | Cut to length from std `1 m` hardware-store rod! *(1:1 = `±68.7°` safe; optional `1.6:1` `48 mm → 30 mm` crank/horn ratio amplifies elbow range while keeping crank clear of toggle!)* |
 
 ---
 
