@@ -729,7 +729,7 @@
     <child link="link_2"/>
     <origin xyz="0.3500 0.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-2.3000" upper="2.3000" effort="4.80" velocity="4.50"/>
+    <limit lower="-1.5500" upper="1.5500" effort="4.80" velocity="4.50"/>
   </joint>
   <link name="wrist_yaw_link">
     <inertial>
