@@ -271,9 +271,10 @@
         setRot('j1_pinion_spin', q1 * 3.0);
         if (window._j1IdlerMesh) window._j1IdlerMesh.rotation.z = -q1 * 3.0;
         setRot('j1_gear_spin', q1);
-        setRot('j2_pinion_spin', (q1 + q2) * 3.0);
-        if (window._j2IdlerMesh) window._j2IdlerMesh.rotation.z = -(q1 + q2) * 3.0;
-        setRot('j2_gear_spin', q1 + q2);
+        const crankQ = q1 + q2 / 1.6;
+        setRot('j2_pinion_spin', crankQ * 3.0);
+        if (window._j2IdlerMesh) window._j2IdlerMesh.rotation.z = -crankQ * 3.0;
+        setRot('j2_gear_spin', crankQ);
         updateParallelogramRod();
       }
     }
