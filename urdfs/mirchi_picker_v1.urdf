@@ -573,19 +573,19 @@
     <visual>
       <origin xyz="0.0000 0.0000 -0.0200" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
-        <box size="0.0140 0.0780 0.0080"/>
+        <box size="0.0140 0.1020 0.0080"/>
       </geometry>
       <material name="alu_dark"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 0.0360 -0.0200" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 0.0480 -0.0200" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
         <cylinder radius="0.0070" length="0.0120"/>
       </geometry>
       <material name="brass"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 -0.0360 -0.0200" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 -0.0480 -0.0200" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
         <cylinder radius="0.0070" length="0.0120"/>
       </geometry>
@@ -656,19 +656,19 @@
     <visual>
       <origin xyz="0.0000 0.0000 -0.0440" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
-        <box size="0.0140 0.0760 0.0080"/>
+        <box size="0.0140 0.0660 0.0080"/>
       </geometry>
       <material name="alu_dark"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 0.0360 -0.0440" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 0.0300 -0.0440" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
         <cylinder radius="0.0070" length="0.0120"/>
       </geometry>
       <material name="brass"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 -0.0360 -0.0440" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 -0.0300 -0.0440" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
         <cylinder radius="0.0070" length="0.0120"/>
       </geometry>
@@ -729,7 +729,7 @@
     <child link="link_2"/>
     <origin xyz="0.3500 0.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-1.2000" upper="1.2000" effort="4.80" velocity="4.50"/>
+    <limit lower="-1.9200" upper="1.9200" effort="4.80" velocity="4.50"/>
   </joint>
   <link name="wrist_yaw_link">
     <inertial>

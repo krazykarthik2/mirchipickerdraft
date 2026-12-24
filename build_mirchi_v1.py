@@ -175,10 +175,10 @@ def build_urdf():
     j2g = add_link(robot, "j2_gear_64t", mass=0.22)
     add_vis_cyl(j2g, GEAR_R2, 0.014, mat="steel")
     add_vis_box(j2g, (GEAR_R2 * 1.9, 0.005, 0.0145), mat="alu_dark")
-    # Symmetric 76 mm dual crank arm + brass heim-joint pins bolted below J2 gear (connects both parallelogram rods!)
-    add_vis_box(j2g, (0.014, 0.078, 0.008), xyz=(0, 0, -0.020), mat="alu_dark")
-    add_vis_cyl(j2g, 0.007, 0.012, xyz=(0,  0.036, -0.020), mat="brass")
-    add_vis_cyl(j2g, 0.007, 0.012, xyz=(0, -0.036, -0.020), mat="brass")
+    # 1.6:1 amplified dual crank arm (48 mm radius = 96 mm tip-to-tip) below J2 gear
+    add_vis_box(j2g, (0.014, 0.102, 0.008), xyz=(0, 0, -0.020), mat="alu_dark")
+    add_vis_cyl(j2g, 0.007, 0.012, xyz=(0,  0.048, -0.020), mat="brass")
+    add_vis_cyl(j2g, 0.007, 0.012, xyz=(0, -0.048, -0.020), mat="brass")
     add_joint(robot, "j2_gear_spin", "continuous", "z_carriage", "j2_gear_64t", xyz=(J1_X, 0, -0.024), axis=(0, 0, 1))
 
     # 3. Shoulder Link L1 (wraps both J1 & J2 bosses)
@@ -193,10 +193,10 @@ def build_urdf():
     l2 = add_link(robot, "link_2", mass=0.32, com=(L2 / 2, 0, L2_Z), ixx=0.0003, iyy=0.0028, izz=0.0028)
     add_vis_box(l2, (L2 + 0.036, 0.028, L2_H), xyz=(L2 / 2, 0, L2_Z), mat="alu_dark")
     add_vis_cyl(l2, 0.004, 0.064, xyz=(0, 0, -0.014), mat="steel")                                 # 8mm steel elbow shaft
-    # Symmetric dual control horn (72 mm tip-to-tip -> cuts rod load in half, zero bearing twist!)
-    add_vis_box(l2, (0.014, 0.076, 0.008), xyz=(0, 0.0, PARA_Z), mat="alu_dark")
-    add_vis_cyl(l2, 0.007, 0.012, xyz=(0,  0.036, PARA_Z), mat="brass")                            # +Y Heim-joint pin
-    add_vis_cyl(l2, 0.007, 0.012, xyz=(0, -0.036, PARA_Z), mat="brass")                            # -Y Heim-joint pin
+    # 1.6:1 amplified elbow horn (30 mm radius = 60 mm tip-to-tip -> wider elbow sweep!)
+    add_vis_box(l2, (0.014, 0.066, 0.008), xyz=(0, 0.0, PARA_Z), mat="alu_dark")
+    add_vis_cyl(l2, 0.007, 0.012, xyz=(0,  0.030, PARA_Z), mat="brass")                            # +Y Heim-joint pin
+    add_vis_cyl(l2, 0.007, 0.012, xyz=(0, -0.030, PARA_Z), mat="brass")                            # -Y Heim-joint pin
     # Servo 1 (Yaw Z) centered at L2-0.040 so its +10mm output spline lands DEAD-CENTER on the 12T brass pinion (x=0.270)!
     add_vis_box(l2, (0.048, 0.028, 0.005), xyz=(L2 - 0.040, 0, L2_Z + 0.013), mat="alu")           # Floor seated on L2 top
     add_vis_box(l2, (0.048, 0.004, 0.038), xyz=(L2 - 0.040, -0.012, L2_Z + 0.034), mat="alu")     # Left wall
@@ -206,7 +206,7 @@ def build_urdf():
     add_vis_box(l2, (0.040, 0.020, 0.036), xyz=(L2 - 0.040, 0, L2_Z + 0.034), mat="servo")        # Servo 1 BODY (on top!)
     add_vis_cyl(l2, 0.0045, 0.068, xyz=(L2 - 0.030, 0, L2_Z - 0.012), mat="brass")                # Exact Servo 1 shaft down to 12T pinion!
     add_joint(robot, "j2_elbow", "revolute", "link_1", "link_2",
-              xyz=(L1, 0, 0), axis=(0, 0, 1), lower=-1.20, upper=1.20, effort=4.8, velocity=4.5)
+              xyz=(L1, 0, 0), axis=(0, 0, 1), lower=-1.92, upper=1.92, effort=4.8, velocity=4.5)
 
     # 5. Wrist Yaw (Z-axis): Thrust-bearing collar seated FLUSH on L2 top face (zero floating gap!)
     wy = add_link(robot, "wrist_yaw_link", mass=0.14, com=(0.028, 0, 0.015), ixx=0.0002, iyy=0.0003, izz=0.0003)

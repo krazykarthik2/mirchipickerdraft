@@ -178,9 +178,11 @@
     scene.add(paraRodA, paraRodB, ...heimDots);
 
     function placeRod(mesh, zCar, q1, q2, sign, dotA, dotB, zPlane) {
-      const ang = q1 + q2 + sign * (Math.PI / 2);
-      const pA = new THREE.Vector3(0.132 + 0.036 * Math.cos(ang), 0.036 * Math.sin(ang), zPlane);
-      const pB = new THREE.Vector3(0.132 + 0.35 * Math.cos(q1) + 0.036 * Math.cos(ang), 0.35 * Math.sin(q1) + 0.036 * Math.sin(ang), zPlane);
+      // 1.6:1 amplified ratio: 48 mm crank @ M_J2 -> 30 mm elbow horn @ L2 (wider ±110° sweep!)
+      const crankAng = q1 + (q2 / 1.6) + sign * (Math.PI / 2);
+      const hornAng = q1 + q2 + sign * (Math.PI / 2);
+      const pA = new THREE.Vector3(0.132 + 0.048 * Math.cos(crankAng), 0.048 * Math.sin(crankAng), zPlane);
+      const pB = new THREE.Vector3(0.132 + 0.35 * Math.cos(q1) + 0.030 * Math.cos(hornAng), 0.35 * Math.sin(q1) + 0.030 * Math.sin(hornAng), zPlane);
       zCar.localToWorld(pA);
       zCar.localToWorld(pB);
       dotA.position.copy(pA);
