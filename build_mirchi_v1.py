@@ -206,7 +206,7 @@ def build_urdf():
     add_vis_box(l2, (0.040, 0.020, 0.036), xyz=(L2 - 0.040, 0, L2_Z + 0.034), mat="servo")        # Servo 1 BODY (on top!)
     add_vis_cyl(l2, 0.0045, 0.068, xyz=(L2 - 0.030, 0, L2_Z - 0.012), mat="brass")                # Exact Servo 1 shaft down to 12T pinion!
     add_joint(robot, "j2_elbow", "revolute", "link_1", "link_2",
-              xyz=(L1, 0, 0), axis=(0, 0, 1), lower=-1.55, upper=1.55, effort=4.8, velocity=4.5)
+              xyz=(L1, 0, 0), axis=(0, 0, 1), lower=-1.20, upper=1.20, effort=4.8, velocity=4.5)
 
     # 5. Wrist Yaw (Z-axis): Thrust-bearing collar seated FLUSH on L2 top face (zero floating gap!)
     wy = add_link(robot, "wrist_yaw_link", mass=0.14, com=(0.028, 0, 0.015), ixx=0.0002, iyy=0.0003, izz=0.0003)
