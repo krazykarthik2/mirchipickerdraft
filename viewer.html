@@ -475,27 +475,31 @@
       controls.update();
     });
 
-    // Dense 3D reachable workspace point cloud computed DYNAMICALLY from live URDF joint limits
-    // referenced to the EXACT midpoint of ee_funnel tilted UP at q4 = -0.52 rad (~30° upward)!
+    // Single source of truth: derive all kinematics directly from the loaded URDF
+    const PICK_Q4 = -0.52;        // Upward-only picking tilt (~30° UP)
+    const CONE_MID_X = 0.145;     // Local midpoint of flared conical bell-mouth inside ee_funnel
+    function getKinematics() {
+      const zJ = jointMap.get('z_axis'), j1J = jointMap.get('j1_shoulder'), j2J = jointMap.get('j2_elbow');
+      const j3J = jointMap.get('j3_wrist_yaw'), j4J = jointMap.get('j4_wrist_pitch'), eeJ = jointMap.get('ee_mount');
+      if (!zJ || !j1J || !j2J || !j3J || !j4J) return null;
+      const mouthX = (eeJ ? eeJ.basePos.x : 0.028) + CONE_MID_X;
+      const wxOff = j4J.basePos.x + mouthX * Math.cos(PICK_Q4);
+      const wzOff = j4J.basePos.z - mouthX * Math.sin(PICK_Q4) + j3J.basePos.z;
+      return { zJ, j1J, j2J, j3J, j4J, zBase: zJ.basePos.z, x0: j1J.basePos.x, l1: j2J.basePos.x, l2: j3J.basePos.x, wxOff, wzOff };
+    }
+
+    // Dense 3D reachable workspace point cloud computed DYNAMICALLY from getKinematics()
     let wsCloud = null;
     function buildDynamicWorkspace() {
       if (wsCloud) { scene.remove(wsCloud); wsCloud.geometry.dispose(); }
-      const zJ = jointMap.get('z_axis'), j1J = jointMap.get('j1_shoulder'), j2J = jointMap.get('j2_elbow');
-      if (!zJ || !j1J || !j2J) return;
-      const zBase = zJ.basePos.z;
-      const x0 = j1J.basePos.x;
-      const l1 = j2J.basePos.x;
-      const l2 = jointMap.get('j3_wrist_yaw')?.basePos.x || 0.30;
-      const q4 = -0.52; // Exact upward picking tilt (~30 deg UP)
-      const mouthX = 0.145 + 0.028; // ee_funnel origin + midpoint of flared cone
-      const wxOff = 0.044 + mouthX * Math.cos(q4);
-      const wzOff = 0.032 - mouthX * Math.sin(q4) + 0.011 - 0.030;
+      const k = getKinematics();
+      if (!k) return;
       const wsPts = [];
-      for (let z = zBase + zJ.lower + wzOff; z <= zBase + zJ.upper + wzOff; z += 0.075)
-        for (let q1 = j1J.lower; q1 <= j1J.upper; q1 += 0.16)
-          for (let q2 = j2J.lower; q2 <= j2J.upper; q2 += 0.16) {
-            const x = x0 + l1 * Math.cos(q1) + l2 * Math.cos(q1 + q2) + wxOff;
-            const y = l1 * Math.sin(q1) + l2 * Math.sin(q1 + q2);
+      for (let z = k.zBase + k.zJ.lower + k.wzOff; z <= k.zBase + k.zJ.upper + k.wzOff; z += 0.075)
+        for (let q1 = k.j1J.lower; q1 <= k.j1J.upper; q1 += 0.16)
+          for (let q2 = k.j2J.lower; q2 <= k.j2J.upper; q2 += 0.16) {
+            const x = k.x0 + k.l1 * Math.cos(q1) + k.l2 * Math.cos(q1 + q2) + k.wxOff;
+            const y = k.l1 * Math.sin(q1) + k.l2 * Math.sin(q1 + q2);
             wsPts.push(x, y, z);
           }
       const wsGeom = new THREE.BufferGeometry();
@@ -569,27 +573,20 @@
 
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     function solveMirchiIK(pos) {
-      // Exact world-space IK: keep funnel tilted UP (~30 deg, q4 = -0.52 rad) for ALL pods
-      // and compensate horizontal & vertical offsets so the cone mouth lands DEAD-CENTER on pos!
-      const x0 = 0.132, l1 = 0.350, l2 = 0.300;
-      const q4 = -0.52; // Always tilt UP (never down!)
-      const mouthX = 0.145 + 0.028; // ee_funnel origin + cone mouth X
-      const pitchToWristX = 0.044;
-      const wxOff = pitchToWristX + mouthX * Math.cos(q4);
-      const wzOff = 0.032 - mouthX * Math.sin(q4) + 0.011 - 0.030; // exact wrist Z stack
-
-      const wx = pos.x - wxOff - x0;
+      // Uses exact single-source-of-truth getKinematics() derived from the loaded URDF
+      const k = getKinematics();
+      if (!k) return null;
+      const wx = pos.x - k.wxOff - k.x0;
       const wy = pos.y;
-      const r = Math.hypot(wx, wy), rMax = l1 + l2 - 0.015;
+      const r = Math.hypot(wx, wy), rMax = k.l1 + k.l2 - 0.015;
       const sc = r > rMax ? rMax / r : 1.0;
       const cx = wx * sc, cy = wy * sc;
-      const cosQ2 = clamp((cx * cx + cy * cy - l1 * l1 - l2 * l2) / (2 * l1 * l2), -1, 1);
-      const zJ = jointMap.get('z_axis'), j1J = jointMap.get('j1_shoulder'), j2J = jointMap.get('j2_elbow'), j3J = jointMap.get('j3_wrist_yaw'), j4J = jointMap.get('j4_wrist_pitch');
-      const q2 = clamp(Math.acos(cosQ2), j2J ? j2J.lower : -1.05, j2J ? j2J.upper : 1.05);
-      const q1 = clamp(Math.atan2(cy, cx) - Math.atan2(l2 * Math.sin(q2), l1 + l2 * Math.cos(q2)), j1J ? j1J.lower : -2.1, j1J ? j1J.upper : 2.1);
-      const q3 = clamp(-(q1 + q2), j3J ? j3J.lower : -1.31, j3J ? j3J.upper : 1.31);
-      const q4c = clamp(q4, j4J ? j4J.lower : -1.31, j4J ? j4J.upper : 1.31);
-      const zGoal = clamp(pos.z - 0.24 - wzOff, zJ ? zJ.lower : 0, zJ ? zJ.upper : 0.92);
+      const cosQ2 = clamp((cx * cx + cy * cy - k.l1 * k.l1 - k.l2 * k.l2) / (2 * k.l1 * k.l2), -1, 1);
+      const q2 = clamp(Math.acos(cosQ2), k.j2J.lower, k.j2J.upper);
+      const q1 = clamp(Math.atan2(cy, cx) - Math.atan2(k.l2 * Math.sin(q2), k.l1 + k.l2 * Math.cos(q2)), k.j1J.lower, k.j1J.upper);
+      const q3 = clamp(-(q1 + q2), k.j3J.lower, k.j3J.upper);
+      const q4c = clamp(PICK_Q4, k.j4J.lower, k.j4J.upper);
+      const zGoal = clamp(pos.z - k.zBase - k.wzOff, k.zJ.lower, k.zJ.upper);
       return { z_axis: zGoal, j1_shoulder: q1, j2_elbow: q2, j3_wrist_yaw: q3, j4_wrist_pitch: q4c };
     }
 
