@@ -533,7 +533,7 @@
       const redMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
       const grnMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.38 });
       const soilMat = new THREE.MeshStandardMaterial({ color: 0x3b2c20, roughness: 0.95 });
-      const locs = [{ x: 0.76, y: -0.20 }, { x: 0.78, y: 0.20 }];
+      const locs = [{ x: 1.00, y: -0.20 }, { x: 1.02, y: 0.20 }];
       locs.forEach((p, idx) => {
         const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.06, 16), soilMat);
         pot.rotation.x = Math.PI / 2; pot.position.set(p.x, p.y, 0.03);
