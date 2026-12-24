@@ -177,10 +177,10 @@
     const heimDots = [0, 1, 2, 3].map(() => new THREE.Mesh(new THREE.SphereGeometry(0.0072, 12, 10), heimMat));
     scene.add(paraRodA, paraRodB, ...heimDots);
 
-    function placeRod(mesh, zCar, q1, q2, sign, dotA, dotB) {
+    function placeRod(mesh, zCar, q1, q2, sign, dotA, dotB, zPlane) {
       const ang = q1 + q2 + sign * (Math.PI / 2);
-      const pA = new THREE.Vector3(0.132 + 0.036 * Math.cos(ang), 0.036 * Math.sin(ang), -0.044);
-      const pB = new THREE.Vector3(0.132 + 0.35 * Math.cos(q1) + 0.036 * Math.cos(ang), 0.35 * Math.sin(q1) + 0.036 * Math.sin(ang), -0.044);
+      const pA = new THREE.Vector3(0.132 + 0.036 * Math.cos(ang), 0.036 * Math.sin(ang), zPlane);
+      const pB = new THREE.Vector3(0.132 + 0.35 * Math.cos(q1) + 0.036 * Math.cos(ang), 0.35 * Math.sin(q1) + 0.036 * Math.sin(ang), zPlane);
       zCar.localToWorld(pA);
       zCar.localToWorld(pB);
       dotA.position.copy(pA);
@@ -235,8 +235,9 @@
       const zCar = linkMap.get('z_carriage');
       const j1 = jointMap.get('j1_shoulder'), j2 = jointMap.get('j2_elbow');
       if (!zCar || !j1 || !j2) return;
-      placeRod(paraRodA, zCar, j1.value, j2.value, +1, heimDots[0], heimDots[1]);
-      placeRod(paraRodB, zCar, j1.value, j2.value, -1, heimDots[2], heimDots[3]);
+      // Separate Z-planes (14 mm apart) so the 2 rods NEVER overlap or collide at any angle!
+      placeRod(paraRodA, zCar, j1.value, j2.value, +1, heimDots[0], heimDots[1], -0.038);
+      placeRod(paraRodB, zCar, j1.value, j2.value, -1, heimDots[2], heimDots[3], -0.052);
     }
 
     function applyJoint(j, val) {
