@@ -580,11 +580,13 @@
       const sc = r > rMax ? rMax / r : 1.0;
       const cx = wx * sc, cy = wy * sc;
       const cosQ2 = clamp((cx * cx + cy * cy - l1 * l1 - l2 * l2) / (2 * l1 * l2), -1, 1);
-      const q2 = Math.acos(cosQ2);
-      const q1 = Math.atan2(cy, cx) - Math.atan2(l2 * Math.sin(q2), l1 + l2 * Math.cos(q2));
-      const q3 = clamp(-(q1 + q2), -1.31, 1.31);
-      const zGoal = clamp(pos.z - 0.24 - wzOff, 0, 0.92);
-      return { z_axis: zGoal, j1_shoulder: clamp(q1, -2.1, 2.1), j2_elbow: clamp(q2, -2.3, 2.3), j3_wrist_yaw: q3, j4_wrist_pitch: q4 };
+      const zJ = jointMap.get('z_axis'), j1J = jointMap.get('j1_shoulder'), j2J = jointMap.get('j2_elbow'), j3J = jointMap.get('j3_wrist_yaw'), j4J = jointMap.get('j4_wrist_pitch');
+      const q2 = clamp(Math.acos(cosQ2), j2J ? j2J.lower : -1.05, j2J ? j2J.upper : 1.05);
+      const q1 = clamp(Math.atan2(cy, cx) - Math.atan2(l2 * Math.sin(q2), l1 + l2 * Math.cos(q2)), j1J ? j1J.lower : -2.1, j1J ? j1J.upper : 2.1);
+      const q3 = clamp(-(q1 + q2), j3J ? j3J.lower : -1.31, j3J ? j3J.upper : 1.31);
+      const q4c = clamp(q4, j4J ? j4J.lower : -1.31, j4J ? j4J.upper : 1.31);
+      const zGoal = clamp(pos.z - 0.24 - wzOff, zJ ? zJ.lower : 0, zJ ? zJ.upper : 0.92);
+      return { z_axis: zGoal, j1_shoulder: q1, j2_elbow: q2, j3_wrist_yaw: q3, j4_wrist_pitch: q4c };
     }
 
     const hSim = { running: false, phase: 'idle', timer: 0, target: null, goal: null, picked: 0, vacOn: false, hoseT: 0 };
