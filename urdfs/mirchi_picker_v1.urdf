@@ -578,16 +578,16 @@
       <material name="alu_dark"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 0.0480 -0.0200" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 0.0480 -0.0260" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
-        <cylinder radius="0.0070" length="0.0120"/>
+        <cylinder radius="0.0060" length="0.0160"/>
       </geometry>
       <material name="brass"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 -0.0480 -0.0200" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 -0.0480 -0.0330" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
-        <cylinder radius="0.0070" length="0.0120"/>
+        <cylinder radius="0.0060" length="0.0300"/>
       </geometry>
       <material name="brass"/>
     </visual>
@@ -647,30 +647,30 @@
       <material name="alu_dark"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 0.0000 -0.0140" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 0.0000 -0.0260" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
-        <cylinder radius="0.0040" length="0.0640"/>
+        <cylinder radius="0.0040" length="0.0880"/>
       </geometry>
       <material name="steel"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 0.0000 -0.0440" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 0.0000 -0.0460" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
         <box size="0.0140 0.0660 0.0080"/>
       </geometry>
       <material name="alu_dark"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 0.0300 -0.0440" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 0.0300 -0.0500" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
-        <cylinder radius="0.0070" length="0.0120"/>
+        <cylinder radius="0.0060" length="0.0160"/>
       </geometry>
       <material name="brass"/>
     </visual>
     <visual>
-      <origin xyz="0.0000 -0.0300 -0.0440" rpy="0.0000 0.0000 0.0000"/>
+      <origin xyz="0.0000 -0.0300 -0.0580" rpy="0.0000 0.0000 0.0000"/>
       <geometry>
-        <cylinder radius="0.0070" length="0.0120"/>
+        <cylinder radius="0.0060" length="0.0260"/>
       </geometry>
       <material name="brass"/>
     </visual>

@@ -175,10 +175,10 @@ def build_urdf():
     j2g = add_link(robot, "j2_gear_64t", mass=0.22)
     add_vis_cyl(j2g, GEAR_R2, 0.014, mat="steel")
     add_vis_box(j2g, (GEAR_R2 * 1.9, 0.005, 0.0145), mat="alu_dark")
-    # 1.6:1 amplified dual crank arm (48 mm radius = 96 mm tip-to-tip) below J2 gear
+    # 1.6:1 amplified dual crank arm (48 mm radius = 96 mm tip-to-tip) below J2 gear — stepped pins match paraRodA (-0.050) & paraRodB (-0.064)!
     add_vis_box(j2g, (0.014, 0.102, 0.008), xyz=(0, 0, -0.020), mat="alu_dark")
-    add_vis_cyl(j2g, 0.007, 0.012, xyz=(0,  0.048, -0.020), mat="brass")
-    add_vis_cyl(j2g, 0.007, 0.012, xyz=(0, -0.048, -0.020), mat="brass")
+    add_vis_cyl(j2g, 0.006, 0.016, xyz=(0,  0.048, -0.026), mat="brass")                           # +Y pin -> z=-0.050 world
+    add_vis_cyl(j2g, 0.006, 0.030, xyz=(0, -0.048, -0.033), mat="brass")                           # -Y pin -> z=-0.064 world
     add_joint(robot, "j2_gear_spin", "continuous", "z_carriage", "j2_gear_64t", xyz=(J1_X, 0, -0.024), axis=(0, 0, 1))
 
     # 3. Shoulder Link L1 (wraps both J1 & J2 bosses)
@@ -192,11 +192,11 @@ def build_urdf():
     # 4. Elbow Link L2 (+4.0 mm exact clearance below L1!) with DUAL symmetric parallelogram horns (±36 mm = 72 mm span!)
     l2 = add_link(robot, "link_2", mass=0.32, com=(L2 / 2, 0, L2_Z), ixx=0.0003, iyy=0.0028, izz=0.0028)
     add_vis_box(l2, (L2 + 0.036, 0.028, L2_H), xyz=(L2 / 2, 0, L2_Z), mat="alu_dark")
-    add_vis_cyl(l2, 0.004, 0.064, xyz=(0, 0, -0.014), mat="steel")                                 # 8mm steel elbow shaft
-    # 1.6:1 amplified elbow horn (30 mm radius = 60 mm tip-to-tip -> wider elbow sweep!)
-    add_vis_box(l2, (0.014, 0.066, 0.008), xyz=(0, 0.0, PARA_Z), mat="alu_dark")
-    add_vis_cyl(l2, 0.007, 0.012, xyz=(0,  0.030, PARA_Z), mat="brass")                            # +Y Heim-joint pin
-    add_vis_cyl(l2, 0.007, 0.012, xyz=(0, -0.030, PARA_Z), mat="brass")                            # -Y Heim-joint pin
+    add_vis_cyl(l2, 0.004, 0.088, xyz=(0, 0, -0.026), mat="steel")                                 # Extended 8mm steel elbow shaft down to -0.070
+    # 1.6:1 amplified elbow horn (30 mm radius) with stepped pins matching paraRodA (-0.050) & paraRodB (-0.064)!
+    add_vis_box(l2, (0.014, 0.066, 0.008), xyz=(0, 0.0, -0.046), mat="alu_dark")
+    add_vis_cyl(l2, 0.006, 0.016, xyz=(0,  0.030, -0.050), mat="brass")                            # +Y Heim-joint pin
+    add_vis_cyl(l2, 0.006, 0.026, xyz=(0, -0.030, -0.058), mat="brass")                            # -Y Heim-joint pin
     # Servo 1 (Yaw Z) centered at L2-0.040 so its +10mm output spline lands DEAD-CENTER on the 12T brass pinion (x=0.270)!
     add_vis_box(l2, (0.048, 0.028, 0.005), xyz=(L2 - 0.040, 0, L2_Z + 0.013), mat="alu")           # Floor seated on L2 top
     add_vis_box(l2, (0.048, 0.004, 0.038), xyz=(L2 - 0.040, -0.012, L2_Z + 0.034), mat="alu")     # Left wall
