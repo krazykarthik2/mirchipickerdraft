@@ -237,9 +237,9 @@
       const zCar = linkMap.get('z_carriage');
       const j1 = jointMap.get('j1_shoulder'), j2 = jointMap.get('j2_elbow');
       if (!zCar || !j1 || !j2) return;
-      // Separate Z-planes (14 mm apart) so the 2 rods NEVER overlap or collide at any angle!
-      placeRod(paraRodA, zCar, j1.value, j2.value, +1, heimDots[0], heimDots[1], -0.038);
-      placeRod(paraRodB, zCar, j1.value, j2.value, -1, heimDots[2], heimDots[3], -0.052);
+      // Separate Z-planes BELOW link_2 bottom (-0.041 m): -0.050 m & -0.064 m (zero overlap at any angle!)
+      placeRod(paraRodA, zCar, j1.value, j2.value, +1, heimDots[0], heimDots[1], -0.050);
+      placeRod(paraRodB, zCar, j1.value, j2.value, -1, heimDots[2], heimDots[3], -0.064);
     }
 
     function applyJoint(j, val) {
@@ -758,8 +758,8 @@
     const hoverTip = document.getElementById('hoverTip');
     const hoverRay = new THREE.Raycaster();
     const hoverMouse = new THREE.Vector2();
-    paraRodA.userData.label = 'paraRodA (+Y, z=-0.038 m)';
-    paraRodB.userData.label = 'paraRodB (-Y, z=-0.052 m)';
+    paraRodA.userData.label = 'paraRodA (+Y, z=-0.050 m)';
+    paraRodB.userData.label = 'paraRodB (-Y, z=-0.064 m)';
     renderer.domElement.addEventListener('pointermove', (e) => {
       const rect = renderer.domElement.getBoundingClientRect();
       hoverMouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
