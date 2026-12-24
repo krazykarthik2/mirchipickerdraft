@@ -609,7 +609,8 @@
       hSim.vacOn = false;
       targetRing.position.copy(hSim.target.home);
       targetRing.visible = true;
-      hSim.goal = solveMirchiIK(hSim.target.home.clone().add(new THREE.Vector3(-0.07, 0, 0)));
+      // Approach strictly from BELOW towards UPWARD along the ~30° upward funnel axis
+      hSim.goal = solveMirchiIK(hSim.target.home.clone().add(new THREE.Vector3(-0.06, 0, -0.07)));
       hSim.phase = 'approach'; hSim.timer = 0;
       setHS(`Approaching <b>${hSim.target.color}</b> pod…`);
     }
